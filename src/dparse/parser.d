@@ -4938,6 +4938,12 @@ class Parser
             advance();
             mixin(tokenCheck!"identifier");
         }
+        // Daiku: `extern(Verilog, "name")`
+        else if (ident.text == "Verilog" && currentIs(tok!","))
+        {
+            advance();
+            mixin(parseNodeQ!(`node.externalName`, `AssignExpression`));
+        }
         mixin(tokenCheck!")");
         node.tokens = tokens[startIndex .. index];
         return node;

@@ -2179,6 +2179,12 @@ class Formatter(Sink)
             else if (linkageAttribute.classOrStruct == tok!"struct")
                 put(", struct");
         }
+        // Daiku: `extern(Verilog, "name")`
+        if (linkageAttribute.externalName)
+        {
+            put(", ");
+            format(linkageAttribute.externalName);
+        }
         put(")");
     }
 
@@ -4407,6 +4413,7 @@ z /// Documentation for z
     testFormatNode!(VariableDeclaration)("auto x = i` $(b) is $(b)!`;");
     testFormatNode!(VariableDeclaration)("auto x = iq{ $(b) is $(b)!};");
     testFormatNode!(VariableDeclaration)("auto x = iq{{$('$')}};");
-    // Daiku: `a = void;`
+    // Daiku: `extern(Verilog, "name")` and `a = void;`
+    testFormatNode!(Declaration)(`extern (Verilog, "SB_IO") int x;`);
     testFormatNode!(Declaration)("void f()\n{\n    a = void;\n}");
 }

@@ -2504,10 +2504,11 @@ final class LinkageAttribute : BaseNode
 {
     override void accept(ASTVisitor visitor) const
     {
-        mixin (visitIfNotNull!(identifier, typeIdentifierPart, cppNamespaces));
+        mixin (visitIfNotNull!(identifier, typeIdentifierPart, cppNamespaces, externalName));
     }
     /** */ Token identifier;
     /** */ bool hasPlusPlus;
+    /** Daiku: the name in `extern(Verilog, "name")` */ ExpressionNode externalName;
     /** */ TypeIdentifierPart typeIdentifierPart;
     /** */ IdType classOrStruct;
     /** */ NamespaceList cppNamespaces;
