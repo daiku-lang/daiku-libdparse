@@ -1197,12 +1197,37 @@ class Parser
             node.column = current().column;
             node.ternaryExpression = ternary;
             node.operator = advance().type;
+            // Daiku: `a = void;`
+            if (node.operator == tok!"=" && currentIs(tok!"void") && peekIs(tok!";"))
+            {
+                node.expression = parseVoidValue();
+                node.tokens = tokens[startIndex .. index];
+                return node;
+            }
             mixin(parseNodeQ!(`node.expression`, `AssignExpression`));
             node.tokens = tokens[startIndex .. index];
             return node;
         }
         ternary.tokens = tokens[startIndex .. index];
         return ternary;
+    }
+
+    /**
+     * Daiku: Parses the `void` of `a = void;`
+     *
+     * This is a separate function, as additional variables in `parseAssignExpression` increase
+     * the size of its stack frame. That function is called recursively.
+     */
+    UnaryExpression parseVoidValue()
+    {
+        auto startIndex = index;
+        auto primary = allocator.make!PrimaryExpression;
+        primary.primary = advance();
+        primary.tokens = tokens[startIndex .. index];
+        auto unary = allocator.make!UnaryExpression;
+        unary.primaryExpression = primary;
+        unary.tokens = tokens[startIndex .. index];
+        return unary;
     }
 
     /**

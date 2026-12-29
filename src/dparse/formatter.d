@@ -4407,4 +4407,6 @@ z /// Documentation for z
     testFormatNode!(VariableDeclaration)("auto x = i` $(b) is $(b)!`;");
     testFormatNode!(VariableDeclaration)("auto x = iq{ $(b) is $(b)!};");
     testFormatNode!(VariableDeclaration)("auto x = iq{{$('$')}};");
+    // Daiku: `a = void;`
+    testFormatNode!(Declaration)("void f()\n{\n    a = void;\n}");
 }
